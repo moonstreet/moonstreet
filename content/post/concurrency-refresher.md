@@ -39,7 +39,7 @@ Task 3: ░░░░░░░░░░░░░░░░████  (waiting, 
 
 ### Multi-threaded: multiple workers
 
-All tasks run at the same time — if you have enough CPU cores.
+All tasks run at the same time - if you have enough CPU cores.
 
 ```
 Thread 1: ████████░░░░░░░░░░░░
@@ -102,7 +102,7 @@ Time 0:10  Stir pasta
 Time 0:11  Continue sauce
 ```
 
-One chef, juggling multiple dishes. Not truly simultaneous — just switching fast.
+One chef, juggling multiple dishes. Not truly simultaneous - just switching fast.
 
 ### Parallelism: multiple workers, actually simultaneous
 
@@ -264,7 +264,7 @@ The CPU is idle for 200ms. That is where event loops and async I/O help.
 
 ## Syscalls
 
-Everything your code does that touches the outside world goes through **system calls** — the interface between user space and the kernel.
+Everything your code does that touches the outside world goes through **system calls** - the interface between user space and the kernel.
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -376,6 +376,6 @@ One thread, watching thousands of connections. This is how nginx handles 10,000+
 
 ## Sources
 
-- Julia Evans — [What is a syscall?](https://jvns.ca)
-- Liz Rice — [containers-from-scratch](https://github.com/lizrice/containers-from-scratch)
+- Julia Evans - [What is a syscall?](https://jvns.ca)
+- Liz Rice - [containers-from-scratch](https://github.com/lizrice/containers-from-scratch)
 - [What are Namespaces and cgroups?](https://www.nginx.com/blog/what-are-namespaces-cgroups-how-do-they-work/)
