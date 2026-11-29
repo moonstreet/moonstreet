@@ -56,6 +56,18 @@ a user. It also records the namespaces and cgroup the process belongs to. A
 child inherits these from its parent, so every process ends up in a set of
 namespaces without asking for it.
 
+Some things that are easy to mix up:
+
+- **A process is one running instance of a program.** Start the same binary ten
+  times and you get ten processes.
+- **Every child is its own process.** `npm`, `sh` and `node` each have their
+  own PID, memory and open files. They are three processes, not parts of one.
+- **Threads are not processes.** One process can have many threads, for example
+  Node.js with its event loop and the libuv thread pool. Threads share the
+  memory and file descriptors of their process.
+- **A process can change binary.** With `execve` it keeps its PID but runs
+  different code.
+
 A **namespace** is a kernel feature that gives a process its own view of a
 system resource, like the process tree or the network. You can see which ones a
 process is in with `ls /proc/PID/ns`. A container is just a process with its
