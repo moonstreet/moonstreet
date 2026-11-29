@@ -36,6 +36,11 @@ home = ["HTML", "RSS", "JSON"]
       xhtml = false
     [markup.goldmark.extensions]
       typographer = false
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['$$', '$$'], ['\[', '\]']]
+          inline = [['$', '$'], ['\(', '\)']]
   [markup.highlight]
     codeFences = true
     guessSyntax = true
@@ -72,7 +77,7 @@ codeMaxLines = 7
 codeLineNumbers = false
 
 # enable math notation. Switch to `true` to enable mathjax in your site.
-enableMathNotation = false
+enableMathNotation = true
 
 # directory(s) where your articles are located
 mainSections = ["post"] # see config details here https://gohugo.io/functions/where/#mainsections
