@@ -70,15 +70,15 @@ for the bias that comes from estimating the mean from the sample itself.
 $$
 \begin{aligned}
 \text{Mean:} \quad
-  & \bar{x} = \frac{18 + 12 + 15 + 15}{4} = 15 \\\\
+  & \bar{x} = \frac{18 + 12 + 15 + 15}{4} = 15 \\
 \text{Squared deviations:} \quad
-  & (18-15)^2 = 9 \\\\
-  & (12-15)^2 = 9 \\\\
-  & (15-15)^2 = 0 \\\\
-  & (15-15)^2 = 0 \\\\
-\text{Sum:} \quad & 9 + 9 + 0 + 0 = 18 \\\\
+  & (18-15)^2 = 9 \\
+  & (12-15)^2 = 9 \\
+  & (15-15)^2 = 0 \\
+  & (15-15)^2 = 0 \\
+\text{Sum:} \quad & 9 + 9 + 0 + 0 = 18 \\
 \text{Population variance:} \quad
-  & \sigma^2 = \frac{18}{4} = 4.5 \\\\
+  & \sigma^2 = \frac{18}{4} = 4.5 \\
 \text{Sample variance:} \quad
   & s^2 = \frac{18}{3} = 6
 \end{aligned}
@@ -121,7 +121,7 @@ $$s = \sqrt{s^{2}}$$
 $$
 \begin{aligned}
 \text{Population standard deviation:} \quad
-  & \sigma = \sqrt{4.5} \approx 2.12 \\\\
+  & \sigma = \sqrt{4.5} \approx 2.12 \\
 \text{Sample standard deviation:} \quad
   & s = \sqrt{6} \approx 2.45
 \end{aligned}
@@ -155,7 +155,7 @@ $$\text{Area} = |a| \times |a| = a^{2} \ge 0$$
 The absolute value $|a|$ is the distance from zero. It is always
 non-negative.
 
-$$|a| = \begin{cases} a & \text{if } a \ge 0 \\\\ -a & \text{if } a < 0 \end{cases}$$
+$$|a| = \begin{cases} a & \text{if } a \ge 0 \\ -a & \text{if } a < 0 \end{cases}$$
 
 The distance between two numbers _x_ and _y_:
 
