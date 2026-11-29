@@ -5,13 +5,14 @@ title = "Moonstreet"
 author = "Jacqueline"
 copyright = "Copyright © 2008–2018, Steve Francia and the Hugo Authors; all rights reserved."
 # canonifyurls = true
-[pagination]
-pagerSize = 10
 theme = "hugo-clarity"
 
 disqusShortname = ""
 
 DefaultContentLanguage = "en"
+
+[pagination]
+pagerSize = 10
 # [languages]
 # config/_default/languages.toml
 
