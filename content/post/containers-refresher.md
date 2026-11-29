@@ -34,10 +34,32 @@ pstree   # see the full process tree
 ps aux   # list all processes
 ```
 
+When you run `npm start` or `python main.py`, this happens:
+
+1. Your shell asks the kernel for a new process with `clone`. The kernel
+   copies the shell. The copy gets its own PID and is a child of the shell.
+2. The copy replaces itself with the program you asked for, using `execve`.
+   Same PID, new code: it is now `npm` or `python`.
+3. That program can start children of its own. `npm` typically starts `sh`,
+   which starts `node`. `python main.py` usually has no extra `sh` in between.
+
+```text
+bash (PID 1500)
+ └── npm (PID 1600)
+      └── sh (PID 1610)
+           └── node (PID 1620)
+```
+
+A process is what the kernel tracks for one running program: a PID, its own
+memory, one or more threads, open files and sockets, environment variables and
+a user. It also records the namespaces and cgroup the process belongs to. A
+child inherits these from its parent, so every process ends up in a set of
+namespaces without asking for it.
+
 A **namespace** is a kernel feature that gives a process its own view of a
-system resource, like the process tree or the network. Every process belongs to
-a set of namespaces, which you can see in `/proc/PID/ns`. A container is just a
-process with its own set.
+system resource, like the process tree or the network. You can see which ones a
+process is in with `ls /proc/PID/ns`. A container is just a process with its
+own set.
 
 PIDs matter for containers because namespaces create **isolated process trees**.
 Inside a container, the first process gets PID 1, even though it has a different
