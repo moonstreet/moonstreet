@@ -34,6 +34,11 @@ pstree   # see the full process tree
 ps aux   # list all processes
 ```
 
+A **namespace** is a kernel feature that gives a process its own view of a
+system resource, like the process tree or the network. Every process belongs to
+a set of namespaces, which you can see in `/proc/PID/ns`. A container is just a
+process with its own set.
+
 PIDs matter for containers because namespaces create **isolated process trees**.
 Inside a container, the first process gets PID 1, even though it has a different
 PID on the host.
@@ -54,20 +59,21 @@ These are the same process, just seen from different namespaces.
 
 ## Namespaces
 
-Namespaces isolate what a process can **see**. There are 7:
+Namespaces isolate what a process can **see**. There are 8:
 
-| Namespace   | Isolates                           |
-|-------------|------------------------------------|
-| PID         | Process IDs                        |
-| Network     | Network stack, IP addresses, ports |
-| Mount (mnt) | Filesystem mount points            |
-| UTS         | Hostname and domain name           |
-| IPC         | Interprocess communication         |
-| User        | User and group IDs                 |
-| Cgroup      | Cgroup root directory              |
+| Namespace   | Isolates                            |
+|-------------|-------------------------------------|
+| PID         | Process IDs                         |
+| Network     | Network stack, IP addresses, ports  |
+| Mount (mnt) | Filesystem mount points             |
+| UTS         | Hostname and domain name            |
+| IPC         | Interprocess communication          |
+| User        | User and group IDs                  |
+| Cgroup      | Cgroup root directory               |
+| Time        | Clock offsets (monotonic, boottime) |
 
 A process always lives in exactly one of each namespace type. A shell running on
-the host has 7 namespaces. It just uses the default (host) ones.
+the host has 8 namespaces. It just uses the default (host) ones.
 
 ```bash
 lsns              # list all namespaces
