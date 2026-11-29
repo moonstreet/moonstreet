@@ -111,7 +111,7 @@ non-negative, regardless of the sign of _a_.
 The absolute value $|a|$ is the distance from zero. It is always
 non-negative.
 
-$$|a| = \begin{cases} a & \text{if } a \ge 0 \\\\ -a & \text{if } a < 0 \end{cases}$$
+$$|a| = \begin{cases} a & \text{if } a \ge 0 \\ -a & \text{if } a < 0 \end{cases}$$
 
 The distance between two numbers:
 
